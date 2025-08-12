@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SocialYou – KI-Coaching & Social-Media-Abo</title>
+  <style>
+    :root{
+      --navy:#0B1220;
+      --vio1:#6A5CFF; --vio2:#7C8BFF; --cyan:#56C3FF;
+      --text:#0a0a0a; --muted:#666; --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.1rem;border-radius:14px;border:1px solid transparent;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan));color:#fff;position:relative;overflow:hidden}
+    .btn-primary::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:transform .7s}
+    .btn-primary:hover::after{transform:translateX(120%)}
+    .btn-outline{border-color:#fff;color:#fff}
+    .btn-outline:hover{background:#fff;color:#111}
+    header.sticky{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    nav a{position:relative;color:#334155}
+    .nav-underline::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan));transition:width .25s}
+    .nav-underline:hover::after{width:100%}
+    .brand-badge{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan))}
+    /* HERO */
+    .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+    .hero .orb{position:absolute;border-radius:999px;filter:blur(70px);pointer-events:none}
+    .orb1{width:320px;height:320px;left:-80px;top:-40px;background:radial-gradient(circle,var(--vio1) 0%, rgba(106,92,255,0) 60%)}
+    .orb2{width:420px;height:420px;right:-80px;bottom:-80px;background:radial-gradient(circle,var(--cyan) 0%, rgba(86,195,255,0) 60%)}
+    .gradient-text{background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    /* GRID */
+    .grid{display:grid;gap:24px}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    @media (max-width:1024px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+    /* Cards */
+    .card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;transition:transform .25s, box-shadow .25s, border-color .25s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(124,139,255,.2);border-color:rgba(124,139,255,.5)}
+    .card .body{padding:16px 18px 20px}
+    .card .head{padding:16px 18px;border-bottom:1px solid var(--border);font-weight:700}
+    .muted{color:var(--muted)}
+    /* Tabs */
+    .tabs{margin-top:20px}
+    .tab-buttons{display:grid;grid-template-columns:1fr 1fr;max-width:420px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+    .tab-buttons button{padding:.7rem 1rem;background:#fff;cursor:pointer;border:0}
+    .tab-buttons button.active{background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan));color:#fff}
+    .tab-content{margin-top:18px}
+    /* Lists */
+    .list{list-style:none;padding-left:0;margin:0}
+    .list li{display:flex;gap:.6rem;align-items:flex-start}
+    .check{width:18px;height:18px;flex:0 0 18px}
+    /* CTA */
+    .cta{background:var(--navy);color:#fff}
+    input,select,textarea{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:12px;font:inherit}
+    /* FAQ */
+    .faq-item{border-bottom:1px solid var(--border)}
+    .faq-item button{width:100%;text-align:left;background:#fff;border:0;padding:14px 0;font-weight:600;cursor:pointer}
+    .faq-item .answer{display:none;padding:0 0 14px 0;color:#374151}
+    /* Chatbot */
+    .chat-fab{position:fixed;right:20px;bottom:20px;z-index:60;border:0;width:64px;height:64px;border-radius:999px;
+      display:grid;place-items:center;color:#fff;background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan));box-shadow:0 10px 24px rgba(0,0,0,.25)}
+    .chat-fab.btn-shiny{overflow:hidden}
+    .chat-fab.btn-shiny::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:transform .7s}
+    .chat-fab.btn-shiny:hover::after{transform:translateX(120%)}
+    .chat-panel{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);z-index:70}
+    .chat-window{width:100%;max-width:420px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+    .chat-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border);font-weight:600}
+    .chat-log{height:60vh;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+    .bubble{max-width:80%;padding:10px 12px;border-radius:14px}
+    .bubble.user{align-self:flex-end;background:linear-gradient(90deg,var(--vio1),var(--vio2),var(--cyan));color:#fff}
+    .bubble.bot{align-self:flex-start;background:#f3f4f6}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .chip{padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:#fff;cursor:pointer;font-size:.9rem}
+    .chat-send{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+    .chat-send input{flex:1}
+    /* Utilities */
+    .py-hero{padding:80px 0}
+    .py-section{padding:80px 0}
+    .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;opacity:.8}
+  </style>
+</head>
+<body>
+  <header class="sticky">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;height:64px;">
+      <a href="#hero" style="display:flex;gap:10px;align-items:center;font-weight:700;">
+        <div class="brand-badge">SY</div><span class="hide-sm">SocialYou</span>
+      </a>
+      <nav style="display:flex;gap:18px;font-size:.95rem;">
+        <a class="nav-underline" href="#benefits">Vorteile</a>
+        <a class="nav-underline" href="#offer">Angebot</a>
+        <a class="nav-underline" href="#faq">FAQ</a>
+      </nav>
+      <a href="#cta" class="btn btn-primary">Kostenlose Beratung</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="orb orb1"></div><div class="orb orb2"></div>
+    <div class="container py-hero">
+      <div class="grid">
+        <div>
+          <div class="label">Online Marketing & KI-Schulungen</div>
+          <h1 style="font-size:clamp(32px,4vw,48px);line-height:1.1;margin:.4rem 0 0 0;font-weight:800">
+            SocialYou – <span class="gradient-text">KI-Coaching</span> & kompletter <span class="gradient-text">Social-Media-Auftritt</span> im Abo
+          </h1>
+          <p style="margin:16px 0 0 0;color:#cbd5e1;max-width:720px;font-size:1.1rem">
+            Strategie, Content, Community & KI. Transparente Pakete, klare Zeiten fürs Coaching – und Ergebnisse, die man sieht.
+          </p>
+          <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#coaching" class="btn btn-primary">Zu den Reitern →</a>
+            <a href="#offer" class="btn btn-outline">Pakete ansehen</a>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;color:#e5e7eb;font-size:.95rem">
+            <div>✓ Datenschutz-fokussiert</div><div>✓ KI-Know-how für Teams</div><div>✓ Abo skalierbar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <section id="coaching" class="py-section">
+    <div class="container">
+      <h2 style="font-size:28px;font-weight:800;margin:0 0 6px 0">Was brauchst du?</h2>
+      <p class="muted">Wechsle zwischen <strong>KI-Coaching</strong> (Webinare & Inhouse) und dem <strong>Social-Media-Abo</strong>.</p>
+
+      <div class="tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="tab-coach">KI-Coaching</button>
+          <button class="tab-btn" data-tab="tab-sma">Social-Media-Abo</button>
+        </div>
+
+        <div class="tab-content">
+          <!-- Coaching -->
+          <div id="tab-coach">
+            <div class="grid grid-2" style="margin-top:16px">
+              <div class="card">
+                <div class="head">🗓️ Webinar-Slots (werktags)</div>
+                <div class="body">
+                  <p class="muted">Startzeit <strong>ab 18:30</strong>, Dauer <strong>2 Stunden</strong>. Ideal nach Arbeit/Schule.</p>
+                  <ul class="list" style="margin-top:8px">
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>18:30–20:30 (Mo–Fr)</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Themen: Prompting-Basics, Workflows, sichere Nutzung, Rollen-Use-Cases</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Einzeln buchbar oder als Serie</li>
+                  </ul>
+                  <div style="margin-top:12px"><a href="#cta" class="btn btn-primary">Webinar anfragen</a></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="head">🏢 Inhouse-Gruppen (nur Samstag)</div>
+                <div class="body">
+                  <p class="muted">Für Teams/Schulen: Vor Ort bei euch – <strong>nur samstags</strong> buchbar.</p>
+                  <ul class="list" style="margin-top:8px">
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Halb- oder ganztägig</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Agenda nach Bedarf (abteilungsspezifisch)</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Praxisübungen mit euren Dokumenten</li>
+                  </ul>
+                  <div style="margin-top:12px"><a href="#cta" class="btn btn-primary">Samstags-Termin anfragen</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Media Abo -->
+          <div id="tab-sma" style="display:none">
+            <div class="grid grid-3" style="margin-top:16px">
+              <div class="card">
+                <div class="head">Basic Abo <span style="float:right" class="gradient-text">CHF 350/Monat</span></div>
+                <div class="body">
+                  <ul class="list">
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>1 Plattform</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>8 Posts/Monat</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Content-Plan light</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Community light</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="card">
+                <div class="head">Growth Abo <span style="float:right" class="gradient-text">CHF 650/Monat</span></div>
+                <div class="body">
+                  <ul class="list">
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>2–3 Plattformen</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>12–16 Posts/Monat</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Content-Produktion</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Community Management</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Monatsreporting</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="card">
+                <div class="head">Premium Abo <span style="float:right" class="gradient-text">CHF 950/Monat</span></div>
+                <div class="body">
+                  <ul class="list">
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Alle Kern-Plattformen</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>20+ Posts/Monat</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Kampagnen & Ads-Setup</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Umfassendes Community-Mgmt</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Strategie & Redaktionsplan</li>
+                    <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Wöchentliches Reporting</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div> <!-- /tab-sma -->
+        </div> <!-- /tab-content -->
+      </div> <!-- /tabs -->
+    </div>
+  </section>
+
+  <!-- Vorteile -->
+  <section id="benefits" class="py-section">
+    <div class="container">
+      <h2 style="font-size:28px;font-weight:800;margin:0 0 6px 0">Warum SocialYou?</h2>
+      <p class="muted">Konkrete Resultate statt Folien: Umsetzung, Sicherheit und klare Prozesse.</p>
+
+      <div class="grid grid-4" style="margin-top:16px">
+        <div class="card"><div class="head">🧠 Praxisnahe KI</div><div class="body muted">Direkt anwendbare Workflows & Prompts.</div></div>
+        <div class="card"><div class="head">🛡️ Datenschutz</div><div class="body muted">Richtlinien & sichere Tools.</div></div>
+        <div class="card"><div class="head">👥 Abo-Skalierung</div><div class="body muted">Mit euch und euren Zielen wachsend.</div></div>
+        <div class="card"><div class="head">⏱️ Planbare Zeiten</div><div class="body muted">Abend-Webinare & Samstag Inhouse.</div></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- CTA -->
+  <section id="cta" class="cta py-section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>
+          <h2 style="font-size:28px;font-weight:800;margin:0">Kontaktiere uns</h2>
+          <p style="color:#cbd5e1;margin:10px 0 0 0">Schreibe uns direkt per E‑Mail. Wir antworten schnell und unkompliziert.</p>
+          <ul class="list" style="margin-top:16px;font-size:1.05rem;color:#fff">
+            <li>📧 <a href="mailto:leonmilowerder@gmail.com" style="text-decoration:underline;color:#fff">leonmilowerder@gmail.com</a></li>
+            <li>📧 <a href="mailto:info@socialyou.ch" style="text-decoration:underline;color:#fff">info@socialyou.ch</a></li>
+          </ul>
+          <p style="margin-top:14px;color:#cbd5e1">Sag uns kurz, ob es um <strong>KI‑Coaching</strong> oder <strong>Social‑Media</strong> geht – so sind wir schneller bei der Lösung.</p>
+        </div>
+        <div>
+          <div class="card" style="text-align:center">
+            <div class="head">So geht’s weiter</div>
+            <div class="body" style="color:#374151">
+              <p>1) E‑Mail schreiben → <em>kurz dein Ziel</em> erwähnen</p>
+              <p>2) Wir schlagen dir passende Slots (Webinar ab 18:30 / Samstag Inhouse) oder ein Abo vor</p>
+              <p>3) Start in <strong>≤ 48 h</strong> möglich</p>
+              <div style="margin-top:12px">
+                <a class="btn btn-primary" href="mailto:info@socialyou.ch?subject=Anfrage%20SocialYou">E‑Mail jetzt schreiben</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="py-section">
+    <div class="container">
+      <h2 style="font-size:28px;font-weight:800;margin:0 0 10px 0">FAQ</h2>
+      <div class="faq-item">
+        <button class="faq-q">Wann finden die Webinare statt?</button>
+        <div class="answer">Mo–Fr jeweils ab 18:30 Uhr, Dauer 2 h (18:30–20:30).</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Gibt es Inhouse-Trainings?</button>
+        <div class="answer">Ja, für Gruppen am <strong>Samstag</strong> vor Ort. Unter der Woche nur online abends.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Welche Abo-Laufzeiten gibt es?</button>
+        <div class="answer">Monatlich kündbar, Upgrade/Downgrade jederzeit zum Monatsende möglich.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border);background:var(--navy);color:#fff;padding:48px 0;position:relative">
+    <div class="container" style="display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="brand-badge">SY</div><div style="font-weight:700">SocialYou</div>
+        </div>
+        <p style="color:#cbd5e1;font-size:.95rem;margin-top:10px;max-width:440px">Dein Partner für Social Media, KI und Online Marketing – im flexiblen Abo-Modell.</p>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:8px">Navigation</div>
+        <div style="display:flex;flex-direction:column;gap:6px;color:#cbd5e1">
+          <a href="#benefits" class="nav-underline">Vorteile</a>
+          <a href="#offer" class="nav-underline">Angebot</a>
+          <a href="#faq" class="nav-underline">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:8px">Kontakt</div>
+        <div style="display:flex;flex-direction:column;gap:6px;color:#cbd5e1">
+          <div>info@socialyou.ch</div>
+          <div>+41 79 000 00 00</div>
+        </div>
+        <div style="margin-top:10px;font-size:.8rem;opacity:.7">© <span id="y"></span> SocialYou. Alle Rechte vorbehalten.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ROUND FLOATING CHATBOT -->
+  <button class="chat-fab btn-shiny" id="openChat" aria-label="Fragen?">?</button>
+  <div class="chat-panel" id="chatPanel" aria-hidden="true">
+    <div class="chat-window">
+      <div class="chat-head">
+        <div>💬 SocialYou Assistent</div>
+        <button id="closeChat" class="btn" style="padding:.4rem .6rem;background:#f3f4f6;border-radius:8px">Schliessen</button>
+      </div>
+      <div class="chat-log" id="log"></div>
+      <form class="chat-send" id="sendForm">
+        <input id="msg" placeholder="Frag mich etwas…" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Senden</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // Year
+  document.getElementById('y').textContent = new Date().getFullYear()
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href')
+      if (!id) return
+      const el = document.querySelector(id)
+      if (el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}) }
+    })
+  })
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn')
+  const tabCoach = document.getElementById('tab-coach')
+  const tabSma = document.getElementById('tab-sma')
+  tabBtns.forEach(btn => btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'))
+    btn.classList.add('active')
+    const t = btn.dataset.tab
+    tabCoach.style.display = (t==='tab-coach') ? '' : 'none'
+    tabSma.style.display = (t==='tab-sma') ? '' : 'none'
+  }))
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const ans = q.parentElement.querySelector('.answer')
+      const open = ans.style.display === 'block'
+      document.querySelectorAll('.answer').forEach(a => a.style.display='none')
+      ans.style.display = open ? 'none' : 'block'
+    })
+  })
+
+  // -------- Rule-based chatbot (no AI) ----------
+  const panel = document.getElementById('chatPanel')
+  const openBtn = document.getElementById('openChat')
+  const closeBtn = document.getElementById('closeChat')
+  const log = document.getElementById('log')
+  const form = document.getElementById('sendForm')
+  const msg = document.getElementById('msg')
+
+  function bubble(text, who='bot', chips){
+    const b = document.createElement('div')
+    b.className = 'bubble ' + (who==='user' ? 'user' : 'bot')
+    b.textContent = text
+    if (chips && chips.length){
+      const wrap = document.createElement('div'); wrap.className='chips'
+      chips.forEach(c => {
+        const btn = document.createElement('button'); btn.type='button'; btn.className='chip'; btn.textContent=c
+        btn.addEventListener('click', () => onChip(c))
+        wrap.appendChild(btn)
+      })
+      b.appendChild(wrap)
+    }
+    log.appendChild(b); log.scrollTop = log.scrollHeight
+  }
+
+  // Domain-spezifische Chips
+  const coachingChips = ['Webinar-Zeiten', 'Inhouse möglich?', 'Themen der Webinare', 'Preise Coaching?']
+  const socialChips   = ['Was kosten die Pakete?', 'Welche Plattformen?', 'Laufzeit?', 'Was ist im Premium?', 'Paket-Empfehlung starten']
+
+  const quick = {
+    // Social
+    'Was kosten die Pakete?': 'Basic CHF 350/Monat · Growth CHF 650/Monat · Premium CHF 950/Monat. Monatlich kündbar.',
+    'Welche Plattformen?': 'Basic: 1 Plattform · Growth: 2–3 · Premium: alle Kern-Plattformen.',
+    'Laufzeit?': 'Monatlich kündbar, Up-/Downgrade zum Monatsende.',
+    'Was ist im Premium?': '20+ Posts/Monat, Kampagnen & Ads-Setup, umfassendes Community-Mgmt, Strategie & Redaktionsplan, wöchentliches Reporting.',
+    // Coaching
+    'Webinar-Zeiten': 'Mo–Fr ab 18:30 Uhr für 2 Stunden (18:30–20:30).',
+    'Inhouse möglich?': 'Ja, für Gruppen am Samstag vor Ort. Unter der Woche nur online abends.',
+    'Themen der Webinare': 'Prompting-Basics, KI-Workflows, sichere Nutzung, Rollen-Use-Cases.',
+    'Preise Coaching?': 'Schicke mir kurz dein Ziel; ich mache dir ein passendes Angebot für Webinar oder Samstag Inhouse.'
+  }
+
+  // Paket-Wizard (nur Social)
+  const wizardQs = [
+    { key:'team', q:'Wie gross ist dein Team?', opts:['Solo','1–3 Personen','4+ Personen'] },
+    { key:'platforms', q:'Auf wie vielen Plattformen willst du aktiv sein?', opts:['1','2–3','4+'] },
+    { key:'posts', q:'Wie viele Posts pro Monat peilst du an?', opts:['Bis 8','12–16','20+'] },
+    { key:'support', q:'Welchen Support-Level brauchst du?', opts:['Light','Community','Umfassend'] },
+    { key:'budget', q:'Budgetrahmen pro Monat?', opts:['≤ CHF 400','CHF 401–800','≥ CHF 800'] }
+  ]
+  let step = -1, answers = {}, domain = null
+
+  function startWizard(){
+    step = 0; answers = {}
+    bubble(wizardQs[0].q,'bot',wizardQs[0].opts)
+  }
+  function recommend(){
+    let pkg='Growth Abo'
+    if (answers.platforms==='1' && (answers.posts==='Bis 8' || answers.budget==='≤ CHF 400')) pkg='Basic Abo'
+    if (answers.platforms==='4+' || answers.posts==='20+' || answers.support==='Umfassend' || answers.budget==='≥ CHF 800') pkg='Premium Abo'
+    return `Empfehlung: ${pkg}.`
+  }
+
+  function greet(){
+    bubble('Geht es um KI-Coaching oder Social-Media?','bot',['KI-Coaching','Social-Media'])
+  }
+
+  function onChip(c){
+    // Domain-Wahl zuerst
+    if (!domain && (c==='KI-Coaching' || c==='Social-Media')){
+      domain = c
+      const chips = (domain==='KI-Coaching') ? coachingChips : socialChips
+      bubble(`Alles klar – ${domain}. Wähle eine Frage:`, 'bot', chips)
+      return
+    }
+
+    // Wizard starten (nur Social)
+    if (c==='Paket-Empfehlung starten'){ 
+      if (domain!=='Social-Media'){ bubble('Die Paket-Empfehlung ist für den Social-Media Bereich. Wähle zuerst „Social-Media“.'); return }
+      return startWizard()
+    }
+
+    // Schnelle Antworten
+    if (quick[c]){ bubble(c,'user'); bubble(quick[c]); return }
+
+    // Wizard-Antwortfluss (nur wenn läuft)
+    if (step>=0){
+      const q = wizardQs[step]; bubble(c,'user'); answers[q.key]=c; step++
+      if (step<wizardQs.length){ const nq=wizardQs[step]; bubble(nq.q,'bot',nq.opts) }
+      else { bubble(recommend()); bubble('Möchtest du direkt anfragen?','bot',['Social-Media-Abo anfragen','Neu starten']); step=-1 }
+      return
+    }
+
+    // CTA Aktionen
+    if (c.includes('anfragen')){ document.querySelector('#cta').scrollIntoView({behavior:'smooth'}); closePanel(); return }
+    if (c==='Neu starten'){ log.innerHTML=''; domain=null; greet(); return }
+  }
+
+  function openPanel(){ panel.style.display='flex'; panel.setAttribute('aria-hidden','false'); log.innerHTML=''; domain=null; step=-1; greet() }
+  function closePanel(){ panel.style.display='none'; panel.setAttribute('aria-hidden','true') }
+
+  document.getElementById('openChat').addEventListener('click', openPanel)
+  document.getElementById('closeChat').addEventListener('click', closePanel)
+  panel.addEventListener('click', (e)=>{ if(e.target===panel) closePanel() })
+
+  // Freitext Routing
+  document.getElementById('sendForm').addEventListener('submit', e => {
+    e.preventDefault()
+    const t = document.getElementById('msg').value.trim(); if(!t) return
+    bubble(t,'user'); document.getElementById('msg').value=''
+    // Wenn Domain noch nicht gewählt, zur Auswahl führen
+    if (!domain){ bubble('Wähle bitte zuerst den Bereich.','bot',['KI-Coaching','Social-Media']); return }
+    const tl = t.toLowerCase()
+    if (domain==='Social-Media'){
+      if (tl.includes('paket') || tl.includes('abo')) bubble('Soll ich die Paket-Empfehlung starten?','bot',['Paket-Empfehlung starten','Nein danke'])
+      else if (tl.includes('preis') || tl.includes('kosten')) bubble(quick['Was kosten die Pakete?'])
+      else if (tl.includes('plattform')) bubble(quick['Welche Plattformen?'])
+      else if (tl.includes('laufzeit')) bubble(quick['Laufzeit?'])
+      else if (tl.includes('premium')) bubble(quick['Was ist im Premium?'])
+      else bubble('Ich kann dir zu Social-Media diese Bausteine anbieten:','bot',socialChips)
+    } else {
+      if (tl.includes('zeit') || tl.includes('webinar')) bubble(quick['Webinar-Zeiten'])
+      else if (tl.includes('inhouse') || tl.includes('samstag')) bubble(quick['Inhouse möglich?'])
+      else if (tl.includes('themen')) bubble(quick['Themen der Webinare'])
+      else if (tl.includes('preis') || tl.includes('kosten')) bubble(quick['Preise Coaching?'])
+      else bubble('Ich kann dir zu KI-Coaching diese Bausteine anbieten:','bot',coachingChips)
+    }
+  })
+</script>
+</body>
+</html>
